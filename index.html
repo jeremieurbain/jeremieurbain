@@ -19,16 +19,30 @@
         body {
             font-family: 'ITC Avant Garde Gothic', 'Avant Garde', 'Century Gothic', 'Questrial', sans-serif;
             background-color: #000000;
-            background-image:
-                linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.72)),
-                url('background.jpg');
-            background-repeat: no-repeat;
-            background-position: center top;
-            background-size: 135% auto;
-            background-attachment: scroll;
             color: #ffffff;
             line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Zoomed-in Parallax Background Layer */
+        .parallax-bg {
+            position: fixed;
+            top: -15vh;
+            left: 0;
+            width: 100%;
+            height: 150vh;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.72)),
+                url('background.jpg');
+            background-position: center top;
+            background-size: cover;
+            background-repeat: no-repeat;
+            transform: translate3d(0, 0, 0) scale(1.25);
+            transform-origin: center top;
+            will-change: transform;
+            z-index: -1;
+            pointer-events: none;
         }
 
         /* Navigation: Absolute position so it disappears when scrolling down */
@@ -201,49 +215,34 @@
 
         footer p {
             color: #ffffff;
+            font-family: inherit;
             font-size: 1rem;
             letter-spacing: 2px;
             font-weight: 400;
         }
 
-        footer p a {
+        footer a {
             color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            font-weight: 400;
             text-decoration: none;
-            font-weight: 500;
             border-bottom: 1px solid #ffffff;
             padding-bottom: 2px;
-            transition: opacity 0.3s;
+            transition: opacity 0.3s ease;
         }
 
-        footer p a:hover {
+        footer a:hover {
             opacity: 0.6;
         }
 
         .social-link {
             display: inline-block;
             margin-top: 2rem;
-            color: #b0b0b0;
-            text-decoration: none;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: color 0.3s, border-color 0.3s;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 4px;
-        }
-
-        .social-link:hover {
-            color: #ffffff;
-            border-color: #ffffff;
         }
 
         /* Responsive adjustments */
-        @media (max-width: 1024px) {
-            body {
-                background-size: cover;
-            }
-        }
-
         @media (max-width: 768px) {
             header { padding: 2rem; }
             nav ul { gap: 1.2rem; }
@@ -254,6 +253,8 @@
     </style>
 </head>
 <body>
+
+    <div class="parallax-bg" id="parallaxBg"></div>
 
     <header>
         <nav>
@@ -422,6 +423,31 @@
             </a>
         </div>
     </footer>
+
+    <script>
+        const parallaxBg = document.getElementById('parallaxBg');
+        let ticking = false;
+
+        function updateParallax() {
+            const scrollY = window.scrollY;
+            const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+            const progress = Math.min(scrollY / maxScroll, 1);
+            // Moves smoothly up by up to 25vh across the full length of the page
+            const offset = progress * -25;
+            parallaxBg.style.transform = `translate3d(0, ${offset}vh, 0) scale(1.25)`;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', updateParallax, { passive: true });
+        updateParallax();
+    </script>
 
 </body>
 </html>
