@@ -174,7 +174,8 @@
             margin-bottom: 1.5rem;
         }
 
-        .work-thumbnail img {
+        .work-thumbnail img,
+        .work-thumbnail video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -182,7 +183,8 @@
             transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .work-item:hover .work-thumbnail img {
+        .work-item:hover .work-thumbnail img,
+        .work-item:hover .work-thumbnail video {
             opacity: 1;
             transform: scale(1.03);
         }
@@ -349,6 +351,16 @@
         <h2 class="section-title">Experimental</h2>
 
         <div class="work-grid">
+            <div class="work-item">
+                <a href="SEATY.mov" target="_blank" rel="noopener noreferrer">
+                    <div class="work-thumbnail">
+                        <video src="SEATY.mov" muted loop playsinline preload="metadata"></video>
+                    </div>
+                    <h3 class="work-title">Seaty</h3>
+                    <p class="work-meta">2026 / 2mn</p>
+                </a>
+            </div>
+
             <div class="work-item">
                 <a href="https://www.youtube.com/watch?v=yADKHrKHooY" target="_blank" rel="noopener noreferrer">
                     <div class="work-thumbnail">
