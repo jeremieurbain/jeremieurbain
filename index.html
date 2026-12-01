@@ -9,6 +9,7 @@
     <style>
         html {
             scroll-behavior: smooth;
+            background-color: transparent;
         }
 
         * {
@@ -19,7 +20,7 @@
 
         body {
             font-family: 'ITC Avant Garde Gothic', 'Avant Garde', 'Century Gothic', 'Questrial', sans-serif;
-            background-color: #000000;
+            background-color: transparent;
             color: #ffffff;
             line-height: 1.6;
             overflow-x: hidden;
@@ -27,13 +28,13 @@
             text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
         }
 
-        /* Zoomed Parallax Background */
+        /* Zoomed Parallax Background extending well above the top edge */
         .parallax-bg {
             position: fixed;
-            top: -10vh;
+            top: -20vh;
             left: 0;
             width: 100%;
-            height: 175vh;
+            height: 200vh;
             background-image: url('background.jpg');
             background-position: center top;
             background-size: cover;
@@ -46,7 +47,19 @@
             pointer-events: none;
         }
 
-        /* Navigation: Completely transparent, no backdrop or blur */
+        /* Navigation: Pure floating white text, zero background or blur */
+        header,
+        nav,
+        nav ul,
+        nav li {
+            background: transparent !important;
+            background-color: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
         header {
             position: fixed;
             top: 0;
@@ -54,10 +67,6 @@
             width: 100%;
             padding: 2rem 4rem;
             z-index: 1000;
-            background: none !important;
-            background-color: transparent !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
         }
 
         nav {
@@ -65,7 +74,6 @@
             justify-content: center;
             max-width: 1400px;
             margin: 0 auto;
-            background: none !important;
         }
 
         nav ul {
@@ -78,7 +86,7 @@
 
         nav a {
             color: #ffffff;
-            opacity: 0.85;
+            opacity: 0.9;
             text-decoration: none;
             font-size: 0.8rem;
             font-weight: 500;
